@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sirpel — Innovación química para un mundo sostenible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white:   #ffffff;
+    --off:     #f8fafc;
+    --light:   #e9f1fb;
+    --border:  #cdd6e6;
+    --mid:     #6c63ff;
+    --accent:  linear-gradient(90deg, #6c63ff 0%, #48c6ef 100%);
+    --accent-solid: #6c63ff;
+    --accent2: #48c6ef;
+    --teal:    #43e97b;
+    --text:    #232946;
+    --muted:   #6b7280;
+    --dim:     #a0aec0;
+    --fh: 'Plus Jakarta Sans', sans-serif;
+    --fs: 'Instrument Serif', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--white); color: var(--text); font-family: var(--fh); font-weight: 400; line-height: 1.7; overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5rem; height: 72px;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--fh); font-weight: 800; font-size: 1.2rem;
+    letter-spacing: -0.02em; color: var(--text); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .logo-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #6c63ff;
+  }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    font-size: 0.83rem; font-weight: 500; letter-spacing: 0.01em;
+    color: var(--muted); text-decoration: none; padding: 0 1.1rem; height: 72px;
+    display: flex; align-items: center; border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .nav-links a:hover {
+    color: #6c63ff;
+    border-bottom-color: #6c63ff;
+  }
+  .nav-cta {
+    font-size: 0.82rem; font-weight: 600; padding: 0.55rem 1.4rem;
+    background: linear-gradient(90deg, #6c63ff 0%, #48c6ef 100%);
+    color: var(--white);
+    border: none; border-radius: 8px; cursor: pointer;
+    text-decoration: none; transition: background .2s, transform .15s;
+    box-shadow: 0 2px 12px rgba(76, 110, 245, 0.12);
+  }
+  .nav-cta:hover {
+    background: linear-gradient(90deg, #48c6ef 0%, #6c63ff 100%);
+    transform: translateY(-1px);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    padding-top: 72px; min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 0;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    padding: 6rem 5rem 6rem 5rem;
+    position: relative; z-index: 1;
+  }
+  .hero-right {
+    background: var(--light);
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 4rem 3rem;
+  }
+  .hero-right-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 60% 40%, rgba(43,122,62,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(30,122,110,0.06) 0%, transparent 60%);
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #6c63ff;
+    background: rgba(76,99,255,0.08);
+    border: 1px solid rgba(76,99,255,0.2);
+    border-radius: 100px; padding: 0.35rem 0.9rem; margin-bottom: 1.8rem;
+  }
+  .hero-kicker span {
+    width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    animation: blink 2s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+  h1 {
+    font-family: var(--fh); font-weight: 800;
+    font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--text); margin-bottom: 1.5rem;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #6c63ff 0%, #48c6ef 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--muted);
+    max-width: 46ch; margin-bottom: 2.5rem; line-height: 1.8; font-weight: 400;
+  }
+  .hero-btns { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .btn-p {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.85rem 1.8rem;
+    background: linear-gradient(90deg, #6c63ff 0%, #48c6ef 100%);
+    color: var(--white);
+    font-size: 0.88rem; font-weight: 600; border-radius: 8px; text-decoration: none;
+    transition: background .2s, transform .15s;
+    box-shadow: 0 2px 12px rgba(76, 110, 245, 0.12);
+  }
+  .btn-p:hover {
+    background: linear-gradient(90deg, #48c6ef 0%, #6c63ff 100%);
+    transform: translateY(-1px);
+  }
+  .btn-s {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.85rem 1.8rem; background: var(--white); color: #6c63ff;
+    font-size: 0.88rem; font-weight: 500; border: 1.5px solid #6c63ff;
+    border-radius: 8px; text-decoration: none; transition: border-color .2s, color .2s;
+  }
+  .btn-s:hover { border-color: #48c6ef; color: #48c6ef; }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2.5rem; border-top: 1.5px solid var(--border); flex-wrap: wrap;
+  }
+  .sn { font-family: var(--fh); font-size: 2rem; font-weight: 800; color: #6c63ff; letter-spacing: -0.04em; line-height: 1; }
+  .sl { font-size: 0.75rem; font-weight: 500; color: var(--dim); margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.07em; }
+
+  /* hero visual: card stack */
+  .hero-card-stack { position: relative; width: 100%; max-width: 380px; z-index: 1; }
+  .hc {
+    background: var(--white); border-radius: 16px;
+    border: 1.5px solid var(--border);
+    padding: 1.5rem 1.8rem;
+    box-shadow: 0 4px 24px rgba(43,122,62,0.08);
+    transition: transform .3s;
+  }
+  .hc:hover { transform: translateY(-3px); }
+  .hc + .hc { margin-top: 1rem; }
+  .hc-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); margin-bottom: 0.5rem; }
+  .hc-value { font-family: var(--fh); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+  .hc-sub { font-size: 0.8rem; color: var(--muted); }
+  .hc-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #c5a722; margin-right: 0.4rem;
+  }
+  .hc-accent { border-left: 3px solid #6c63ff; }
+  .hc-teal { border-left: 3px solid #43e97b; }
+  .hc-cert { border-left: 3px solid #f5420b; }
+
+  /* ── TICKER ── */
+  .ticker {
+    overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--off); padding: 0.75rem 0;
+  }
+  .ticker-track {
+    display: flex; width: max-content;
+    animation: tick 28s linear infinite;
+  }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .ti {
+    padding: 0 2rem; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dim); white-space: nowrap;
+  }
+  .ti.sep { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5rem; }
+  .stag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  h2 { font-family: var(--fh); font-weight: 800; font-size: clamp(1.9rem, 3.5vw, 2.8rem); line-height: 1.1; letter-spacing: -0.03em; color: var(--text); margin-bottom: 1rem; }
+  .lead { font-size: 1rem; color: var(--muted); max-width: 56ch; line-height: 1.8; }
+
+  /* ── ABOUT ── */
+  .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; background: var(--off); }
+  .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 0.97rem; }
+  .std-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .std {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    padding: 0.35rem 0.9rem; border-radius: 6px;
+    background: rgba(43,122,62,0.08); color: var(--accent);
+    border: 1px solid rgba(43,122,62,0.2);
+  }
+  /* visual: feature grid */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .feat {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.6rem 1.5rem;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .feat:hover { border-color: var(--mid); box-shadow: 0 4px 20px rgba(43,122,62,0.07); }
+  .feat-icon { font-size: 1.5rem; margin-bottom: 0.8rem; }
+  .feat h4 { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.4rem; color: var(--text); }
+  .feat p { font-size: 0.81rem; color: var(--dim); line-height: 1.6; }
+
+  /* ── SERVICES ── */
+  .srv-section { background: var(--white); }
+  .srv-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem; }
+  .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .srv-card {
+    border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 2rem 1.8rem; background: var(--white);
+    transition: border-color .25s, box-shadow .25s, transform .2s;
+    cursor: default;
+  }
+  .srv-card:hover {
+    border-color: var(--accent); transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(43,122,62,0.1);
+  }
+  .srv-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(43,122,62,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 1.2rem; margin-bottom: 1.2rem;
+  }
+  .srv-card h3 { font-weight: 700; font-size: 1rem; margin-bottom: 0.8rem; color: var(--text); }
+  .srv-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .srv-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+  .tag { font-size: 0.67rem; font-weight: 600; padding: 0.22rem 0.65rem; background: var(--light); color: var(--accent); border-radius: 4px; letter-spacing: 0.03em; }
+
+  /* ── PRODUCTOS ── */
+  .prod-section { background: var(--off); }
+  .prod-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 5rem; align-items: start; }
+  .prod-sidebar { position: sticky; top: 100px; }
+  .prod-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border-radius: 12px; overflow: hidden; margin-top: 2rem; }
+  .prod-item {
+    background: var(--white); padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; transition: background .2s;
+  }
+  .prod-item:hover { background: var(--light); }
+  .prod-item.active { background: var(--accent); }
+  .prod-item.active span { color: var(--white); font-weight: 600; }
+  .prod-item.active .prod-arrow { color: var(--white); }
+  .prod-item span { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .prod-arrow { font-size: 0.8rem; color: var(--dim); }
+  .prod-cards { display: flex; flex-direction: column; gap: 1.5rem; }
+  .prod-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 2rem 2.2rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .prod-card:hover { border-color: var(--mid); box-shadow: 0 4px 20px rgba(43,122,62,0.07); }
+  .prod-icon {
+    width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px;
+    background: rgba(43,122,62,0.08); display: flex; align-items: center;
+    justify-content: center; font-size: 1.4rem;
+  }
+  .prod-card h3 { font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; color: var(--text); }
+  .prod-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── PROCESO ── */
+  .process-section { background: var(--accent); }
+  .process-section .stag { color: rgba(255,255,255,0.6); }
+  .process-section h2 { color: var(--white); }
+  .process-section .lead { color: rgba(255,255,255,0.7); }
+  .steps-row { display: grid; grid-template-columns: repeat(6,1fr); gap: 1px; background: rgba(255,255,255,0.15); border-radius: 16px; overflow: hidden; margin-top: 3.5rem; }
+  .step {
+    background: rgba(255,255,255,0.05); padding: 2rem 1.4rem;
+    text-align: center; transition: background .2s;
+  }
+  .step:hover { background: rgba(255,255,255,0.12); }
+  .step-n {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-weight: 800; font-size: 0.95rem; color: var(--white);
+  }
+  .step h4 { font-weight: 700; font-size: 0.88rem; color: var(--white); margin-bottom: 0.5rem; }
+  .step p { font-size: 0.78rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    align-items: stretch;
+  }
+  .cta-left {
+    background: var(--light); padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .cta-left h2 { max-width: 18ch; }
+  .cta-left p { color: var(--muted); margin: 1rem 0 2rem; max-width: 42ch; }
+  .cta-right {
+    background: var(--off);
+    padding: 4rem 5rem; display: flex; flex-direction: column; justify-content: center; gap: 1.2rem;
+  }
+  .cta-stat {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 14px; padding: 1.6rem 1.8rem;
+    display: flex; align-items: center; gap: 1.2rem;
+  }
+  .cta-stat-num { font-family: var(--fh); font-size: 2rem; font-weight: 800; color: var(--accent); letter-spacing: -0.04em; min-width: 80px; }
+  .cta-stat-text { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  .cta-stat-text strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 0.1rem; }
+
+  /* ── BLOG ── */
+  .blog-section { background: var(--off); }
+  .blog-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+  .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .blog-card {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 16px; padding: 2rem; overflow: hidden;
+    transition: border-color .25s, box-shadow .25s, transform .2s;
+  }
+  .blog-card:hover { border-color: var(--mid); transform: translateY(-3px); box-shadow: 0 8px 28px rgba(43,122,62,0.08); }
+  .blog-img {
+    height: 160px; border-radius: 10px; margin-bottom: 1.3rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; background: var(--light);
+  }
+  .blog-cat { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+  .blog-card h3 { font-weight: 700; font-size: 0.97rem; line-height: 1.45; margin-bottom: 0.8rem; color: var(--text); }
+  .blog-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+  .blog-link { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-top: 1.2rem; text-decoration: none; transition: gap .15s; }
+  .blog-link:hover { gap: 0.6rem; }
+
+  /* ── CLIENTS ── */
+  .clients-section { background: var(--white); }
+  .clients-section h2 { text-align: center; }
+  .clients-section .lead { text-align: center; margin: 0 auto 3rem; }
+  .marquee { overflow: hidden; position: relative; }
+  .marquee::before, .marquee::after {
+    content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2;
+  }
+  .marquee::before { left: 0; background: linear-gradient(90deg,var(--white),transparent); }
+  .marquee::after { right: 0; background: linear-gradient(-90deg,var(--white),transparent); }
+  .marquee-track { display: flex; width: max-content; animation: marq 22s linear infinite; }
+  @keyframes marq { to { transform: translateX(-50%); } }
+  .client-chip {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.9rem 2rem; margin: 0 1px;
+    background: var(--off); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    font-weight: 700; font-size: 0.9rem; color: #b0c4b8; letter-spacing: -0.01em; white-space: nowrap;
+    transition: color .2s;
+  }
+  .client-chip:hover { color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--light); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 6rem; align-items: start; }
+  .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+  .crow { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem 0; border-bottom: 1px solid var(--border); }
+  .cicon { width: 38px; height: 38px; flex-shrink: 0; background: rgba(43,122,62,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+  .ctext { font-size: 0.88rem; color: var(--muted); line-height: 1.55; }
+  .ctext strong { display: block; color: var(--text); font-weight: 600; font-size: 0.9rem; margin-bottom: 0.1rem; }
+  .cf { display: flex; flex-direction: column; gap: 1rem; }
+  .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .fg { display: flex; flex-direction: column; gap: 0.35rem; }
+  .fg label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .fg input, .fg textarea, .fg select {
+    background: var(--white); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 0.8rem 1rem;
+    color: var(--text); font-family: var(--fh); font-size: 0.9rem; font-weight: 400;
+    transition: border-color .2s; width: 100%;
+  }
+  .fg input:focus, .fg textarea:focus, .fg select:focus { outline: none; border-color: var(--accent); }
+  .fg textarea { resize: vertical; min-height: 110px; }
+  .fg select option { background: var(--white); }
+  .btn-form {
+    padding: 0.9rem 2rem; background: var(--accent); color: var(--white);
+    font-family: var(--fh); font-size: 0.88rem; font-weight: 600;
+    border: none; border-radius: 8px; cursor: pointer; align-self: flex-start;
+    transition: background .2s, transform .15s;
+  }
+  .btn-form:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  /* ── FOOTER ── */
+  footer { background: var(--text); color: rgba(255,255,255,0.6); padding: 4rem 5rem 2rem; }
+  .footer-top { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .fbrand .flogo { font-family: var(--fh); font-weight: 800; font-size: 1.2rem; color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem; }
+  .fbrand p { font-size: 0.84rem; max-width: 28ch; line-height: 1.75; }
+  .fcol h5 { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 1.2rem; }
+  .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .fcol ul a { font-size: 0.85rem; color: rgb(209, 84, 11); text-decoration: none; transition: color .2s; }
+  .fcol ul a:hover { color: var(--white); }
+  .footer-bot { padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; flex-wrap: wrap; gap: 1rem; }
+  .social-row { display: flex; gap: 0.6rem; }
+  .soc { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.75rem; transition: border-color .2s, color .2s; }
+  .soc:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+  /* ── EMERGENCY STRIP ── */
+
+  .emer-strip {
+    background: linear-gradient(90deg, #ff5858 0%, #ffb347 100%);
+    color: #fff;
+    padding: 1.2rem 5rem; display: flex; align-items: center;
+    justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    box-shadow: 0 2px 16px rgba(255, 88, 88, 0.13);
+  }
+  .emer-strip p {
+    font-size: 0.95rem;
+    opacity: 0.93;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .emer-strip strong {
+    font-size: 1.18rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #fffbe7;
+    text-shadow: 0 2px 8px rgba(255, 88, 88, 0.13);
+  }
+  .emer-btn {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 0.55rem 1.4rem;
+    background: linear-gradient(90deg, #fffbe7 0%, #ffe0b2 100%);
+    color: #ff5858;
+    border-radius: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(255, 184, 71, 0.10);
+    border: none;
+    transition: filter .2s, box-shadow .2s;
+  }
+  .emer-btn:hover {
+    filter: brightness(0.97) saturate(1.2);
+    box-shadow: 0 4px 16px rgba(255, 88, 88, 0.18);
+  }
+
+  /* ── FADE ── */
+  .fi { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+  .fi.up { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: .1s; }
+  .d2 { transition-delay: .2s; }
+  .d3 { transition-delay: .3s; }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section, .emer-strip { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .about-wrap { grid-template-columns: 1fr; gap: 3rem; }
+    .srv-grid, .blog-grid { grid-template-columns: 1fr; }
+    .steps-row { grid-template-columns: repeat(3,1fr); }
+    .cta-section, .contact-grid { grid-template-columns: 1fr; }
+    .cta-left, .cta-right { padding: 4rem 1.5rem; }
+    .prod-layout { grid-template-columns: 1fr; }
+    .prod-sidebar { position: static; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .frow { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo"><img src="img/logoserpel.png" alt="Sirpel" style="height:44px;vertical-align:middle;margin-right:12px;">Sirpel</a>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Contacto</a>
+</nav>
+
+<!-- EMERGENCY STRIP -->
+<div class="emer-strip" style="margin-top:72px;">
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <span style="font-size:1.7rem;line-height:1;">🚨</span>
+    <div>
+      <p style="font-weight:700;letter-spacing:0.04em;">Emergencias químicas 24/7</p>
+      <strong>+56 9 9162 1292</strong>
+    </div>
+  </div>
+  <a href="tel:+56991621292" class="emer-btn" style="background:#fff;color:#d3912f;font-weight:700;">Llamar ahora →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding-top:0; margin-top:0;">
+  <div class="hero-left fi">
+    <div class="hero-kicker"><span></span>Respaldados por Grupo EC</div>
+    <h1>Innovación química para un mundo <em>sostenible</em></h1>
+    <p class="hero-sub">Optimizamos procesos industriales y mineros con soluciones químicas que reducen costos, extienden la vida útil de los activos y protegen el medio ambiente.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-p">Explorar productos →</a>
+      <a href="#servicios" class="btn-s">Descubrir servicios</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="sn">20+</div><div class="sl">Años en la industria</div></div>
+      <div><div class="sn">5</div><div class="sl">Líneas de producto</div></div>
+      <div><div class="sn">14+</div><div class="sl">Empresas clientes</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-card-stack fi d1">
+      <div class="hc hc-accent">
+        <div class="hc-label">Servicio activo</div>
+        <div class="hc-value"><span class="hc-dot"></span>Gestión de Residuos Peligrosos</div>
+        <div class="hc-sub">OSHA · EPA · NFPA · DS-148</div>
+      </div>
+      <div class="hc hc-teal">
+        <div class="hc-label">Especialización</div>
+        <div class="hc-value">Limpieza Técnica Industrial</div>
+        <div class="hc-sub">Post-incendios · Derrames · Hidrocarburos</div>
+      </div>
+      <div class="hc hc-cert">
+        <div class="hc-label">Certificación</div>
+        <div class="hc-value">Certificado de Destrucción</div>
+        <div class="hc-sub">Disposición final en destinatarios autorizados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti">Residuos reactivos</span><span class="ti sep">·</span>
+    <span class="ti">Ácidos y bases</span><span class="ti sep">·</span>
+    <span class="ti">Fármacos REAS</span><span class="ti sep">·</span>
+    <span class="ti">Limpieza técnica</span><span class="ti sep">·</span>
+    <span class="ti">Baterías de litio</span><span class="ti sep">·</span>
+    <span class="ti">Análisis DS-148</span><span class="ti sep">·</span>
+    <span class="ti">Tratamiento de aguas</span><span class="ti sep">·</span>
+    <span class="ti">Consultoría minera</span><span class="ti sep">·</span>
+    <span class="ti">Evaluaciones ambientales</span><span class="ti sep">·</span>
+    <span class="ti">Emergencias 24/7</span><span class="ti sep">·</span>
+    <span class="ti">Residuos reactivos</span><span class="ti sep">·</span>
+    <span class="ti">Ácidos y bases</span><span class="ti sep">·</span>
+    <span class="ti">Fármacos REAS</span><span class="ti sep">·</span>
+    <span class="ti">Limpieza técnica</span><span class="ti sep">·</span>
+    <span class="ti">Baterías de litio</span><span class="ti sep">·</span>
+    <span class="ti">Análisis DS-148</span><span class="ti sep">·</span>
+    <span class="ti">Tratamiento de aguas</span><span class="ti sep">·</span>
+    <span class="ti">Consultoría minera</span><span class="ti sep">·</span>
+    <span class="ti">Evaluaciones ambientales</span><span class="ti sep">·</span>
+    <span class="ti">Emergencias 24/7</span><span class="ti sep">·</span>
+  </div>
+</div>
+
+<!-- QUIENES SOMOS -->
+<section class="about-wrap" id="nosotros">
+  <div class="fi">
+    <div class="stag">Quiénes somos</div>
+    <h2>Compromiso con la sostenibilidad e innovación</h2>
+    <div class="about-text">
+      <p>Serpel, somos pioneros en crear modelos de gestión integral de sustancias y residuos peligrosos. Desde nuestros inicios hemos estado comprometidos con la protección del medio ambiente y la salud humana.</p>
+      <p>Nuestro equipo de especialistas trabaja con los estándares internacionales más exigentes, garantizando cumplimiento normativo total en cada operación realizada para nuestros clientes.</p>
+      <p>Respaldados por el Grupo EC, impulsamos eficiencia y sostenibilidad en cada proyecto industrial y minero de Chile y Brasil.</p>
+    </div>
+    <div class="std-row">
+      <span class="std">OSHA</span><span class="std">EPA</span><span class="std">NFPA</span>
+      <span class="std">ANSI</span><span class="std">DS-148</span><span class="std">Reglamento REAS</span>
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="#contacto" class="btn-p">Más sobre nosotros →</a>
+    </div>
+  </div>
+  <div class="feat-grid fi d1">
+    <div class="feat">
+      <div class="feat-icon">🛡️</div>
+      <h4>Seguridad certificada</h4>
+      <p>Contenedores certificados y personal capacitado en normativa internacional para cada tipo de residuo.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🌿</div>
+      <h4>Sostenibilidad</h4>
+      <p>Minimizamos el impacto ambiental priorizando la disposición final responsable y el cumplimiento regulatorio.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🔬</div>
+      <h4>Expertise técnico</h4>
+      <p>Especialistas en química industrial con capacidad para gestionar las sustancias más complejas y reactivas.</p>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📋</div>
+      <h4>Trazabilidad total</h4>
+      <p>Certificado de destrucción y documentación completa para su cumplimiento normativo y auditorías.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="srv-section" id="servicios">
+  <div class="srv-head fi">
+    <div>
+      <div class="stag">Nuestros servicios</div>
+      <h2>Soluciones especializadas para<br>la industria química y minera</h2>
+    </div>
+    <p class="lead" style="max-width:38ch;">Desde el tratamiento de aguas hasta limpieza técnica post-emergencias, cubrimos cada etapa de la gestión química.</p>
+  </div>
+  <div class="srv-grid fi d1">
+    <div class="srv-card">
+      <div class="srv-icon">⚗️</div>
+      <h3>Residuos complejos y reactivos</h3>
+      <p>Gestión segura de sustancias altamente reactivas con protocolos especiales de manipulación y disposición certificada.</p>
+      <div class="srv-tags"><span class="tag">Metales alcalinos Na-K</span><span class="tag">Fósforo blanco</span><span class="tag">Sales cianuradas</span><span class="tag">Ácido pícrico</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🧪</div>
+      <h3>Ácidos, bases y solventes</h3>
+      <p>Neutralización y disposición controlada de ácidos concentrados, bases corrosivas y solventes orgánicos industriales.</p>
+      <div class="srv-tags"><span class="tag">H₂SO₄ · HCl · HNO₃</span><span class="tag">Ácido fluorhídrico</span><span class="tag">Soda cáustica</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">🏭</div>
+      <h3>Limpieza técnica industrial</h3>
+      <p>Eliminación de contaminaciones específicas por hidrocarburos, ácidos y químicos en suelos, aguas e instalaciones post-emergencias.</p>
+      <div class="srv-tags"><span class="tag">Post-incendio</span><span class="tag">Derrames</span><span class="tag">Hidrocarburos</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">💊</div>
+      <h3>Fármacos y residuos REAS</h3>
+      <p>Gestión de medicamentos vencidos, citotóxicos, citostáticos y residuos de establecimientos de salud con trazabilidad completa.</p>
+      <div class="srv-tags"><span class="tag">Citotóxicos</span><span class="tag">Medios de contraste</span><span class="tag">REAS</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">📊</div>
+      <h3>Análisis DS-148</h3>
+      <p>Caracterización de residuos según el Decreto Supremo 148: inflamabilidad, corrosividad, reactividad y TCLP metales.</p>
+      <div class="srv-tags"><span class="tag">Inflamabilidad</span><span class="tag">Corrosividad</span><span class="tag">TCLP metales</span></div>
+    </div>
+    <div class="srv-card">
+      <div class="srv-icon">⚡</div>
+      <h3>Baterías, mercurio y cortopunzantes</h3>
+      <p>Desactivación y disposición especializada de baterías de litio, equipos con mercurio, jeringas y material punzante.</p>
+      <div class="srv-tags"><span class="tag">Baterías Li-ion</span><span class="tag">Termómetros Hg</span><span class="tag">Jeringas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="prod-section" id="productos">
+  <div class="fi">
+    <div class="stag">Nuestros productos</div>
+    <h2>Productos químicos especializados</h2>
+    <p class="lead">Diseñados para enfrentar los desafíos de sectores industriales exigentes. Explore nuestras principales divisiones.</p>
+  </div>
+  <div class="prod-layout fi d1">
+    <div class="prod-sidebar">
+      <div class="prod-list">
+        <div class="prod-item active"><span>Tratamiento de aguas</span><span class="prod-arrow">→</span></div>
+        <div class="prod-item"><span>Minería</span><span class="prod-arrow">→</span></div>
+        <div class="prod-item"><span>Tratamiento de RILES</span><span class="prod-arrow">→</span></div>
+        <div class="prod-item"><span>Desalación de agua</span><span class="prod-arrow">→</span></div>
+        <div class="prod-item"><span>Control industrial</span><span class="prod-arrow">→</span></div>
+      </div>
+    </div>
+    <div class="prod-cards">
+      <div class="prod-card">
+        <div class="prod-icon">💧</div>
+        <div>
+          <h3>Tratamiento de aguas</h3>
+          <p>Línea completa de coagulantes, floculantes, biocidas e inhibidores de incrustaciones para sistemas de agua potable, torres de enfriamiento y agua de proceso. Formulaciones de alta eficiencia adaptadas a cada matriz de agua.</p>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">⛏️</div>
+        <div>
+          <h3>Minería</h3>
+          <p>Reactivos de flotación, colectores, espumantes y depresores para la concentración de minerales de cobre, molibdeno y otros metales estratégicos de la gran minería chilena.</p>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">🏭</div>
+        <div>
+          <h3>Tratamiento de RILES</h3>
+          <p>Polielectrolitos, coagulantes inorgánicos y sistemas de dosificación para la depuración eficiente de residuos industriales líquidos con cumplimiento de la norma DS-90.</p>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-icon">🌊</div>
+        <div>
+          <h3>Desalación de agua</h3>
+          <p>Anti-incrustantes de última generación, biocidas oxidantes y no oxidantes, y limpiadores de membranas para sistemas de osmosis inversa en proyectos costeros y mineros.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="process-section" id="proceso">
+  <div class="fi" style="text-align:center;">
+    <div class="stag">Cómo trabajamos</div>
+    <h2>Proceso en 6 pasos</h2>
+    <p class="lead" style="margin:0 auto;">Desde la oferta inicial hasta el certificado de destrucción, acompañamos cada etapa con profesionalismo.</p>
+  </div>
+  <div class="steps-row fi d1">
+    <div class="step"><div class="step-n">01</div><h4>Oferta</h4><p>Evaluamos sus necesidades, con visita in situ si es necesario.</p></div>
+    <div class="step"><div class="step-n">02</div><h4>Confirmación</h4><p>Recibe confirmación detallada del pedido y plazos acordados.</p></div>
+    <div class="step"><div class="step-n">03</div><h4>Coordinación</h4><p>Acordamos una cita oportuna según su operación.</p></div>
+    <div class="step"><div class="step-n">04</div><h4>En sitio</h4><p>Calificamos residuos con contenedores certificados por clase.</p></div>
+    <div class="step"><div class="step-n">05</div><h4>Transporte</h4><p>Eliminación en destinatarios autorizados por las autoridades.</p></div>
+    <div class="step"><div class="step-n">06</div><h4>Certificado</h4><p>Factura y certificado de destrucción para su cumplimiento.</p></div>
+  </div>
+</section>
+
+<!-- CTA SPLIT -->
+<div class="cta-section">
+  <div class="cta-left fi">
+    <div class="stag">¿Listo para comenzar?</div>
+    <h2>¿Listo para optimizar sus procesos industriales?</h2>
+    <p>Nuestro equipo de expertos está aquí para implementar soluciones químicas que mejoran la eficiencia, reducen costos y promueven la sostenibilidad.</p>
+    <a href="#contacto" class="btn-p">Hablemos de soluciones →</a>
+  </div>
+  <div class="cta-right fi d1">
+    <div class="cta-stat">
+      <div class="cta-stat-num">48 h</div>
+      <div class="cta-stat-text"><strong>Respuesta a emergencias</strong>Tiempo máximo de respuesta en emergencias químicas</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cta-stat-num">100%</div>
+      <div class="cta-stat-text"><strong>Disposición certificada</strong>Cada residuo con trazabilidad y certificado de destrucción</div>
+    </div>
+    <div class="cta-stat">
+      <div class="cta-stat-num">+200</div>
+      <div class="cta-stat-text"><strong>Tipos de sustancias</strong>Capacidad para tratar la amplia gama de residuos peligrosos</div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<section class="blog-section" id="blog">
+  <div class="blog-head fi">
+    <div>
+      <div class="stag">Blog y noticias</div>
+      <h2>Últimas novedades del sector</h2>
+    </div>
+    <a href="#" class="btn-s">Ver todos los artículos →</a>
+  </div>
+  <div class="blog-grid fi d1">
+    <div class="blog-card">
+      <div class="blog-img">⚗️</div>
+      <div class="blog-cat">Soluciones químicas</div>
+      <h3>Soluciones químicas de Serpel: protegiendo y optimizando sus operaciones</h3>
+      <p>Cómo nuestras formulaciones reducen el desgaste de equipos y extienden la vida útil de los activos.</p>
+      <a href="#" class="blog-link">Leer más →</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">🏭</div>
+      <div class="blog-cat">Industria</div>
+      <h3>Servicios químicos especializados para optimizar operaciones industriales</h3>
+      <p>Análisis de laboratorio, asesoría técnica y productos de alta eficiencia en una sola propuesta de valor.</p>
+      <a href="#" class="blog-link">Leer más →</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">🌿</div>
+      <div class="blog-cat">Sostenibilidad</div>
+      <h3>Serpel: innovación y sostenibilidad para la industria y la minería</h3>
+      <p>El enfoque de Química SQI para reducir la huella ambiental sin comprometer la eficiencia productiva.</p>
+      <a href="#" class="blog-link">Leer más →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients-section">
+  <div class="fi">
+    <div class="stag" style="text-align:center">Nuestros clientes</div>
+    <h2>Empresas que confían en nuestra experiencia</h2>
+    <p class="lead">Diversas industrias han implementado nuestras soluciones para optimizar sus operaciones y proteger sus recursos.</p>
+  </div>
+  <div class="marquee fi d1">
+    <div class="marquee-track">
+      <span class="client-chip"><img src="img/logo-sgs.png" alt="SGS" style="height:28px;vertical-align:middle;margin-right:8px;">SGS</span>
+      <span class="client-chip"><img src="img/logo-agq.png" alt="AGQ" style="height:28px;vertical-align:middle;margin-right:8px;">AGQ</span>
+      <span class="client-chip"><img src="img/logo-fch.png" alt="Fundación Chile" style="height:28px;vertical-align:middle;margin-right:8px;">Fundación Chile</span>
+      <span class="client-chip"><img src="img/logo-codelco.png" alt="CODELCO" style="height:28px;vertical-align:middle;margin-right:8px;">CODELCO</span>
+      <span class="client-chip"><img src="img/logo-enap.png" alt="ENAP" style="height:28px;vertical-align:middle;margin-right:8px;">ENAP</span>
+      <span class="client-chip"><img src="img/logo-hidronor.png" alt="HIDRONOR" style="height:28px;vertical-align:middle;margin-right:8px;">HIDRONOR</span>
+      <span class="client-chip"><img src="img/logo-semin.png" alt="SEMIN" style="height:28px;vertical-align:middle;margin-right:8px;">SEMIN</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <div class="contact-grid fi">
+    <div class="contact-info">
+      <div class="stag">Contacto</div>
+      <h2>Solicite una propuesta</h2>
+      <p>Cuéntenos sobre sus desafíos operacionales y nuestros especialistas le prepararán una solución a medida.</p>
+      <div class="crow"><div class="cicon">📍</div><div class="ctext"><strong>Dirección</strong> Petrohue 246, comuna El Bosque, Santiago, Chile</div></div>
+    </div>
+    <form class="cf" onsubmit="return false;">
+      <div class="frow">
+        <div class="fg"><label>Nombre</label><input type="text" placeholder="Su nombre completo"></div>
+        <div class="fg"><label>Empresa</label><input type="text" placeholder="Razón social"></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label>Email</label><input type="email" placeholder="correo@empresa.cl"></div>
+        <div class="fg"><label>Teléfono</label><input type="tel" placeholder="+56 9 XXXX XXXX"></div>
+      </div>
+      <div class="fg">
+        <label>Tipo de servicio</label>
+        <select>
+          <option value="">Seleccione un servicio</option>
+          <option>Residuos complejos y reactivos</option>
+          <option>Ácidos y bases</option>
+          <option>Fármacos y REAS</option>
+          <option>Limpieza técnica industrial</option>
+          <option>Baterías y mercurio</option>
+          <option>Análisis DS-148</option>
+          <option>Tratamiento de aguas</option>
+          <option>Consultoría minera</option>
+          <option>Emergencia química</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Mensaje</label>
+        <textarea placeholder="Describa su proceso o necesidad específica…"></textarea>
+      </div>
+      <button type="submit" class="btn-form">Enviar solicitud →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="fbrand">
+      <a href="#" class="flogo"><img src="img/logosirpel.png" alt="Sirpel" style="height:44px;vertical-align:middle;margin-right:12px;">Sirpel</a>
+      <p>Soluciones innovadoras y especializadas para la industria y minería. Inhibidores, biocidas, floculantes y gestión de residuos peligrosos.</p>
+    </div>
+    <div class="fcol">
+      <h5>Servicios</h5>
+      <ul>
+        <li><a href="#servicios">Residuos reactivos</a></li>
+        <li><a href="#servicios">Ácidos y bases</a></li>
+        <li><a href="#servicios">Fármacos REAS</a></li>
+        <li><a href="#servicios">Limpieza técnica</a></li>
+        <li><a href="#servicios">Análisis DS-148</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Productos</h5>
+      <ul>
+        <li><a href="#productos">Tratamiento de aguas</a></li>
+        <li><a href="#productos">Minería</a></li>
+        <li><a href="#productos">RILES</a></li>
+        <li><a href="#productos">Desalación</a></li>
+        <li><a href="#productos">Control industrial</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Empresa</h5>
+      <ul>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#">Grupo EC</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 Sirpel · Petrohue 246, El Bosque, Santiago, Chile</span>
+    <div class="social-row">
+      <a href="#" class="soc">in</a>
+      <a href="#" class="soc">ig</a>
+      <a href="#" class="soc">fb</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // product list interaction
+  document.querySelectorAll('.prod-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.prod-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+</script>
+</script>
+
+<!-- CHATBOT FLOTANTE -->
+<style>
+  .chatboy-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.18);
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s;
+  }
+  .chatboy-btn:hover { background: #1e40af; }
+  .chatboy-window {
+    position: fixed;
+    bottom: 100px;
+    right: 32px;
+    width: 340px;
+    max-width: 95vw;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.18);
+    border: 1.5px solid #c7d6e7;
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: chatboy-pop .25s;
+  }
+  @keyframes chatboy-pop { from { transform: translateY(40px); opacity:0; } to { transform: none; opacity:1; } }
+  .chatboy-header {
+    background: #2563eb;
+    color: #fff;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+  .chatboy-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-left: 1rem;
+  }
+  .chatboy-body {
+    padding: 1rem 1.2rem;
+    height: 220px;
+    overflow-y: auto;
+    font-size: 0.97rem;
+    background: #f4f8fb;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .chatboy-msg {
+    background: #e6f0fa;
+    color: #0a2540;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    align-self: flex-start;
+    max-width: 85%;
+    box-shadow: 0 2px 8px rgba(37,99,235,0.06);
+  }
+  .chatboy-msg.user {
+    background: #2563eb;
+    color: #fff;
+    align-self: flex-end;
+  }
+  .chatboy-input-row {
+    display: flex;
+    border-top: 1px solid #c7d6e7;
+    background: #fff;
+  }
+  .chatboy-input {
+    flex: 1;
+    border: none;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 0 0 0 16px;
+    outline: none;
+    background: #fff;
+  }
+  .chatboy-send {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 0 1.2rem;
+    font-size: 1.2rem;
+    border-radius: 0 0 16px 0;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .chatboy-send:hover { background: #1e40af; }
+</style>
+
+<button class="chatboy-btn" id="chatboyBtn" title="¿Tienes dudas?">
+  ⚗️
+</button>
+<div class="chatboy-window" id="chatboyWindow">
+  <div class="chatboy-header">
+    <span style="font-size:1.3rem;margin-right:0.5rem;">⚗️</span>ChatBoy
+    <button class="chatboy-close" id="chatboyClose">×</button>
+  </div>
+  <div class="chatboy-body" id="chatboyBody">
+    <div class="chatboy-msg">¡Hola! ¿En qué puedo ayudarte?</div>
+  </div>
+  <form class="chatboy-input-row" id="chatboyForm" autocomplete="off">
+    <input class="chatboy-input" id="chatboyInput" type="text" placeholder="Escribe tu pregunta..." required />
+    <button class="chatboy-send" type="submit">➤</button>
+  </form>
+</div>
+
+<script>
+  const chatboyBtn = document.getElementById('chatboyBtn');
+  const chatboyWindow = document.getElementById('chatboyWindow');
+  const chatboyClose = document.getElementById('chatboyClose');
+  const chatboyForm = document.getElementById('chatboyForm');
+  const chatboyInput = document.getElementById('chatboyInput');
+  const chatboyBody = document.getElementById('chatboyBody');
+
+  chatboyBtn.onclick = () => {
+    chatboyWindow.style.display = 'flex';
+    chatboyBtn.style.display = 'none';
+    chatboyInput.focus();
+  };
+  chatboyClose.onclick = () => {
+    chatboyWindow.style.display = 'none';
+    chatboyBtn.style.display = 'flex';
+  };
+  chatboyForm.onsubmit = (e) => {
+    e.preventDefault();
+    const userMsg = chatboyInput.value.trim();
+    if (!userMsg) return;
+    const userDiv = document.createElement('div');
+    userDiv.className = 'chatboy-msg user';
+    userDiv.textContent = userMsg;
+    chatboyBody.appendChild(userDiv);
+    chatboyInput.value = '';
+    chatboyBody.scrollTop = chatboyBody.scrollHeight;
+    setTimeout(() => {
+      const botDiv = document.createElement('div');
+      botDiv.className = 'chatboy-msg';
+      botDiv.textContent = respuestaChatboy(userMsg);
+      chatboyBody.appendChild(botDiv);
+      chatboyBody.scrollTop = chatboyBody.scrollHeight;
+    }, 700);
+  };
+  function respuestaChatboy(msg) {
+    msg = msg.toLowerCase();
+    if (msg.includes('horario')) return 'Atendemos 24/7 para emergencias químicas.';
+    if (msg.includes('dirección') || msg.includes('ubicación')) return 'Nuestra dirección es Petrohue 246, comuna El Bosque, Santiago, Chile.';
+    if (msg.includes('teléfono') || msg.includes('contacto')) return 'Puedes llamarnos al +56 9 9162 1292.';
+    if (msg.includes('servicio')) return 'Ofrecemos gestión de residuos peligrosos, limpieza técnica, análisis y más. ¿Sobre qué servicio necesitas información?';
+    if (msg.includes('precio') || msg.includes('cotización')) return 'Para cotizaciones, por favor deja tus datos y te contactaremos.';
+    return 'Gracias por tu mensaje. Un asesor te responderá pronto.';
+  }
+</script>
+</body>
+</html>
